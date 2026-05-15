@@ -64,14 +64,14 @@ To use this module, add the following configuration block to the modules array i
 {
     module: 'MMM-Puck',
     config: {		
-        buttonMsg: "PAGE_INCREMENT",		
+        buttonMsg: "PAGE_INCREMENT",
     }
 },
 ```
 <br/>
 I use the button with the [mmm-pages module](https://github.com/edward-shen/MMM-pages).  In this use case, I have the button emit the `PAGE_INCREMENT` message which causes `mmm-pages` to advance the visible page.  Set `buttonMsg` in the config above to the message type that you want to emit to cause the desired behavior in another module(s).  <br/><br/>
 
-In normal usage, the button will disconnect after a while in order to save energy.  This is expected.  You might also bring your button out of range of your MagicMirror, which will cause it to disconnect as well.  Or, your battery might need to be replaced.  In any case, if the module loses connection with the button, it will go into a scanning mode until it finds the button again, at which point it will reconnect.  You might have to press the button a couple times to get it to turn back on and reconnect.  
+In normal usage, the button will disconnect after a while in order to save energy.  This is expected.  You might also bring your button out of range of your MagicMirror, which will cause it to disconnect as well.  Or, your battery might need to be replaced.  In any case, if the module loses connection with the button, it will go into a scanning mode until it finds the button again, at which point it will reconnect.  You might have to press the button a couple times to get it to turn back on and reconnect.
 
 ## Developer commands
 - `node --run lint` - Run linting checks.

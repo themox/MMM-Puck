@@ -6,10 +6,12 @@ module.exports = NodeHelper.create({
   start() {
     this.py = null;
     this.buffer = "";
+    this.config = null;
   },
 
   socketNotificationReceived(notification, payload) {
     if (notification === "START_PUCK_LISTENER") {
+      this.config = payload;
       this.startPython();
     }
   },
@@ -17,6 +19,7 @@ module.exports = NodeHelper.create({
   startPython() {
     if (this.py) return;
 
+    //@todo send args into python code here (have config)
     const venvPython =
       process.platform === "win32"
         ? path.join(__dirname, "puckenv", "Scripts", "python.exe")
