@@ -19,7 +19,6 @@ module.exports = NodeHelper.create({
   startPython() {
     if (this.py) return;
 
-    //@todo send args into python code here (have config)
     const venvPython =
       process.platform === "win32"
         ? path.join(__dirname, "puckenv", "Scripts", "python.exe")
@@ -27,7 +26,11 @@ module.exports = NodeHelper.create({
 
     this.py = spawn(
       venvPython,
-      [path.join(__dirname, "buttonscanner.py")],
+      [path.join(__dirname, "buttonscanner.py"), 
+        "--retryDelay", this.config.retryDelay,
+        "--scanTimeout", this.config.scanTimeout,
+        "--pollInterval", this.config.pollInterval,
+      ],
       {
         stdio: ["ignore", "pipe", "pipe"]
       }

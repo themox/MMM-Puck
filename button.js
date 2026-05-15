@@ -1,3 +1,7 @@
+NRF.on("connect", function() {
+  digitalPulse(LED2, 1, 100);
+});
+
 setWatch(function(e) {
   Bluetooth.println(JSON.stringify({
     type: "button",

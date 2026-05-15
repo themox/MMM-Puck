@@ -1,7 +1,10 @@
 Module.register("MMM-Puck", {
-  //@todo push more configuration options through to the python code
+  
+  // Right now these are in seconds //@todo - convert to ms?
   defaults: {
-    reconnectDelay: 5000,
+    retryDelay: 3,
+    scanTimeout: 10,
+    pollInterval: 1,
     buttonMsg: "",
   },
 

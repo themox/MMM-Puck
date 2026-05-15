@@ -1,5 +1,32 @@
 import asyncio, json
 from bleak import BleakScanner, BleakClient
+import argparse
+
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "--retryDelay",
+    type=float,
+    default=3
+)
+
+parser.add_argument(
+    "--pollInterval",
+    type=float,
+    default=1
+)
+
+parser.add_argument(
+    "--scanTimeout",
+    type=float,
+    default=10
+)
+
+args = parser.parse_args()
+
+SCAN_TIMEOUT = args.scanTimeout
+RETRY_DELAY = args.retryDelay
+CONNECTION_POLL_INTERVAL = args.pollInterval
 
 UART_TX = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
 
@@ -13,12 +40,12 @@ async def main():
 
             device = await BleakScanner.find_device_by_filter(
                 lambda d, ad: d.name and d.name.startswith("Puck.js"),
-                timeout=10
+                timeout=SCAN_TIMEOUT
             )
 
             if not device:
                 emit({"type": "error", "message": "No Puck.js found"})
-                await asyncio.sleep(3)
+                await asyncio.sleep(RETRY_DELAY)
                 continue
 
             emit({"type": "status", "message": f"connecting {device.name}"})
@@ -77,13 +104,13 @@ async def main():
                 emit({"type": "status", "message": "listening"})
 
                 while client.is_connected:
-                    await asyncio.sleep(1)
+                    await asyncio.sleep(CONNECTION_POLL_INTERVAL)
 
                 emit({"type": "status", "message": "disconnected"})
 
         except Exception as e:
             emit({"type": "error", "message": str(e)})
 
-        await asyncio.sleep(3)
+        await asyncio.sleep(RETRY_DELAY)
 
 asyncio.run(main())
